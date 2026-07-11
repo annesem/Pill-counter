@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- baseline -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M2,20 L22,20 L22,21.5 L2,21.5 Z" />
+
+    <!-- bar 1 (short) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M3,15 L7,15 L7,20 L3,20 Z" />
+
+    <!-- bar 2 (medium) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M10,10 L14,10 L14,20 L10,20 Z" />
+
+    <!-- bar 3 (tall) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M17,4 L21,4 L21,20 L17,20 Z" />
+
+</vector>

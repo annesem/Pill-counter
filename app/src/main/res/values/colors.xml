@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- Design System Tokens (new)                            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <!-- Surfaces -->
+    <color name="bg">#FFE8F3F1</color>
+    <color name="bg_2">#FFDCECEA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_2">#FFF4FAFA</color>
+    <color name="surface_premium">#FFFFFFFF</color>
+    <color name="surface_warm">#FFFFFEFA</color>
+
+    <!-- Ink / Text -->
+    <color name="ink">#FF1B2D4F</color>
+    <color name="muted">#FF6B7F92</color>
+    <color name="faint">#FFA4B5BF</color>
+    <color name="line">#FFDDE9E8</color>
+    <color name="line_soft">#FFEBF3F2</color>
+
+    <!-- Primary — Teal accent -->
+    <color name="primary">#FF3DAA90</color>
+    <color name="primary_600">#FF2E9278</color>
+    <color name="primary_700">#FF237560</color>
+    <color name="primary_300">#FF72C9B5</color>
+    <color name="tint">#FFD6F0EA</color>
+    <color name="tint_2">#FFC0E6DD</color>
+    <color name="on_primary">#FFFFFFFF</color>
+
+    <!-- Navy — FAB, CTA buttons, headings -->
+    <color name="navy">#FF1E3A6B</color>
+    <color name="navy_2">#FF152D58</color>
+    <color name="navy_tint">#FFE4EAF4</color>
+
+    <!-- Time-of-day -->
+    <color name="morning">#FFD4954A</color>
+    <color name="morning_bg">#FFFDF3E7</color>
+    <color name="afternoon">#FF3DAA90</color>
+    <color name="afternoon_bg">#FFDFF4EE</color>
+    <color name="evening">#FF6E72B0</color>
+    <color name="evening_bg">#FFECEDF7</color>
+
+    <!-- Status -->
+    <color name="status_active">#FF3DAA90</color>
+    <color name="status_paused">#FFD4954A</color>
+    <color name="status_missed">#FFD4564A</color>
+    <color name="status_completed">#FF6B7F92</color>
+
+    <!-- Shadows / overlays -->
+    <color name="shadow_light">#0F142841</color>
+    <color name="shadow_medium">#12142841</color>
+    <color name="nav_bg">#FFFFFEFB</color>
+    <color name="nav_border">#FFE3ECEA</color>
+    <color name="nav_inactive">#FF344D5F</color>
+
+    <!-- Transparent variants -->
+    <color name="primary_25">#403DAA90</color>
+    <!-- Calendar day-cell progress fill: pale mint wash, low contrast -->
+    <color name="day_progress_fill">#B3D6F0EA</color>
+    <!-- Calendar day-cell progress fill on selected (navy) cells: subtle light wash -->
+    <color name="day_progress_fill_on_selected">#1FFFFFFF</color>
+    <color name="morning_50">#80D4954A</color>
+    <color name="afternoon_50">#803DAA90</color>
+    <color name="evening_50">#806E72B0</color>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- Existing Token Names — Updated Values                  -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <color name="colorPrimary">#FF3DAA90</color>
+    <color name="colorPrimaryDark">#FF2E9278</color>
+    <color name="colorAccent">#FF3DAA90</color>
+
+    <color name="colorTheme">#FFE8F3F1</color>
+    <color name="colorThemeTrans">#1A3DAA90</color>
+    <color name="colorWhite">#FFFFFFFF</color>
+    <color name="gray_4">#FFA4B5BF</color>
+    <color name="gray_6">#FF6B7F92</color>
+    <color name="colorBlack">#FF1B2D4F</color>
+    <color name="colorBG">#FFE8F3F1</color>
+    <color name="gray">#FFDDE9E8</color>
+
+    <!-- Teal tokens (updated to design system values) -->
+    <color name="teal">#FF72C9B5</color>
+    <color name="teal_dark">#FF1E3A6B</color>
+    <color name="teal_soft">#FFD6F0EA</color>
+
+    <!-- Semantic palette aliases -->
+    <color name="background_mint">#FFE8F3F1</color>
+    <color name="primary_navy">#FF1E3A6B</color>
+    <color name="primary_navy_dark">#FF152D58</color>
+    <color name="accent_mint">#FF3DAA90</color>
+    <color name="accent_green">#FF3DAA90</color>
+    <color name="accent_warm">#FFD4954A</color>
+    <color name="accent_lavender">#FF6E72B0</color>
+    <color name="text_primary">#FF1B2D4F</color>
+    <color name="text_secondary">#FF6B7F92</color>
+    <color name="text_muted">#FFA4B5BF</color>
+    <color name="border_soft">#FFDDE9E8</color>
+
+    <!-- Serene design tokens (kept for layout compat) -->
+    <color name="serene_on_surface">#FF1B2D4F</color>
+    <color name="serene_on_surface_variant">#FF6B7F92</color>
+    <color name="serene_surface_container">#FFD6F0EA</color>
+    <color name="serene_outline_variant">#FFDDE9E8</color>
+    <color name="splash_bg">#FFE8F3F1</color>
+
+    <!-- Add medicine / utility -->
+    <color name="ic_wrap_bg">#FFD6F0EA</color>
+    <color name="card_border">#FFDDE9E8</color>
+    <color name="back_btn_bg">#FFF4FAFA</color>
+    <color name="time_remove_bg">#FFFCEAEA</color>
+
+    <!-- Calendar -->
+    <color name="dayPressed">@color/colorTheme</color>
+    <color name="daySelected">@color/colorTheme</color>
+    <color name="dayDeselected">@android:color/darker_gray</color>
+
+    <!-- Status / action colors -->
+    <color name="action_taken">#FF3DAA90</color>
+    <color name="day_selected">@color/primary_navy</color>
+    <color name="progress_taken">#FF3DAA90</color>
+    <color name="progress_missed">#FFD4564A</color>
+
+    <!-- Section time-of-day -->
+    <color name="section_morning">#FFD4954A</color>
+    <color name="section_midday">#FF3DAA90</color>
+    <color name="section_evening">#FF6E72B0</color>
+
+    <!-- Pill color palette (unchanged) -->
+    <color name="colorRed">#FFD4564A</color>
+    <color name="colorBlue">#FF1979FA</color>
+    <color name="colorOrange">#FFD4954A</color>
+    <color name="colorGreen">#FF3DAA90</color>
+    <color name="colorYellow">#FFFDCE39</color>
+    <color name="colorPurple">#FF6E72B0</color>
+    <color name="colorGray">#FFA4B5BF</color>
+    <color name="transparent">#00000000</color>
+
+    <array name="colorArray">
+        <item>@color/colorWhite</item>
+        <item>@color/colorRed</item>
+        <item>@color/colorBlue</item>
+        <item>@color/colorOrange</item>
+        <item>@color/colorGreen</item>
+        <item>@color/colorYellow</item>
+        <item>@color/colorBlack</item>
+        <item>@color/colorPurple</item>
+        <item>@color/colorGray</item>
+    </array>
+
+</resources>

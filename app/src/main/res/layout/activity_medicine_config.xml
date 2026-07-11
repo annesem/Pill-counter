@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.medication.tracker.activity.MedicineConfigActivity">
+
+    <RelativeLayout
+        android:id="@+id/rltTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorWhite"
+        android:paddingTop="24dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:scaleType="center"
+                android:src="@drawable/round_keyboard_backspace_white_24"
+                app:tint="@color/colorTheme" />
+
+            <TextView
+                android:id="@+id/tvMedicineConfig"
+                style="@style/ActivityTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/str_medicine_config" />
+
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/rltTop">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorBG"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etMedicineName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:background="@color/colorWhite"
+                android:drawableLeft="@drawable/ic_medicine_name"
+                android:drawablePadding="8dp"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical"
+                android:hint="@string/str_medicine_name"
+                android:padding="6dp"
+                android:textAppearance="@style/Base.TextAppearance.AppCompat.Light.Widget.PopupMenu.Small" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0.1dp"
+                android:background="@color/colorWhite">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="8dp"
+                    android:background="@color/colorTheme" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rltDosage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorWhite">
+
+                <TextView
+                    android:id="@+id/tvDosage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toLeftOf="@+id/tvDosageValue"
+                    android:background="@color/colorWhite"
+                    android:drawableLeft="@drawable/ic_dosage"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:text="@string/str_dosage" />
+
+                <TextView
+                    android:id="@+id/tvDosageValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/ivRightIndicatorDosage"
+                    android:background="@color/colorWhite"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/colorTheme"
+                    android:gravity="center_vertical"
+                    android:padding="6dp" />
+
+
+                <ImageView
+                    android:id="@+id/ivRightIndicatorDosage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/round_keyboard_arrow_right_black_24" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rltAddAlertSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorWhite">
+
+                <ImageView
+                    android:id="@+id/ivLeftAlertSound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_alert_sound" />
+
+                <TextView
+                    android:id="@+id/tvAlertSound"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@+id/ivLeftAlertSound"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/colorTheme"
+                    android:padding="6dp"
+                    android:text="@string/str_alert_sound" />
+
+                <TextView
+                    android:id="@+id/tvAlertSoundType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/ivRightAlertSound"
+                    android:text="@string/str_default" />
+
+
+                <ImageView
+                    android:id="@+id/ivRightAlertSound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/round_keyboard_arrow_right_black_24" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rltSchedule"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:background="@color/colorWhite">
+
+                <ImageView
+                    android:id="@+id/ivLeftIndicatorSchedule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_calender" />
+
+                <TextView
+                    android:id="@+id/tvSchedule"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@+id/ivLeftIndicatorSchedule"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:padding="6dp"
+                    android:text="@string/str_schedule" />
+
+                <ImageView
+                    android:id="@+id/ivRightIndicatorSchedule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/round_keyboard_arrow_right_black_24" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rltActive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:background="@color/colorWhite">
+
+                <ImageView
+                    android:id="@+id/ivLeftIndicatorActive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_user_active" />
+
+                <TextView
+                    android:id="@+id/tvActive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@+id/ivLeftIndicatorActive"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:padding="6dp"
+                    android:text="@string/str_active" />
+
+
+                <ImageView
+                    android:id="@+id/ivCheckUnCheckActive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:padding="4dp"
+                    android:src="@drawable/round_done_black_24" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0.1dp"
+                android:background="@color/colorWhite">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="8dp"
+                    android:background="@color/colorTheme" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rltSuspend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorWhite">
+
+                <ImageView
+                    android:id="@+id/ivLeftSuspend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_none" />
+
+                <TextView
+                    android:id="@+id/tvSuspend"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@+id/ivLeftSuspend"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/colorTheme"
+                    android:padding="6dp"
+                    android:text="@string/str_suspend" />
+
+
+                <ImageView
+                    android:id="@+id/ivCheckUnCheckSuspend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:padding="4dp"
+                    android:src="@drawable/round_done_black_24"
+                    android:visibility="gone" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rltDelete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:layout_marginBottom="36dp"
+                android:background="@color/colorWhite"
+                android:gravity="center"
+                android:padding="6dp">
+
+
+                <TextView
+                    android:id="@+id/tvDelete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="6dp"
+                    android:text="@string/str_delete"
+                    android:textAlignment="center"
+                    android:textAllCaps="true"
+                    android:textColor="@color/colorRed" />
+
+
+            </RelativeLayout>
+        </LinearLayout>
+
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context="com.medication.tracker.fragment.TodayFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/todayScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="@dimen/screen_padding_bottom">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/headerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/today_header_top_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/spacing_section"
+                    android:paddingEnd="@dimen/spacing_section">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvTodayTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/cormorant_garamond"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.02"
+                            android:maxLines="1"
+                            android:text="Today"
+                            android:textColor="@color/navy"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="30sp"
+                            app:autoSizeMinTextSize="25sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform"
+                            tools:text="Wednesday" />
+
+                        <TextView
+                            android:id="@+id/tvTodayDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:fontFamily="@font/inter"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            android:textStyle="normal"
+                            tools:text="Friday, 5 Jun" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="@dimen/spacing_section"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="@dimen/spacing_section"
+                    android:layout_marginBottom="6dp"
+                    android:background="@drawable/bg_summary_strip"
+                    android:elevation="@dimen/elevation_sm"
+                    android:outlineAmbientShadowColor="@color/shadow_light"
+                    android:outlineSpotShadowColor="@color/shadow_light"
+                    android:stateListAnimator="@null"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="7dp">
+
+                    <FrameLayout
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:background="@drawable/bg_sum_icon_green">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_today_done"
+                            app:tint="@color/primary" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvSummaryTaken"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3 of 5 taken"
+                            android:fontFamily="@font/inter"
+                            android:textColor="@color/ink"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0" />
+
+                        <FrameLayout
+                            android:layout_width="104dp"
+                            android:layout_height="@dimen/progress_bar_height"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_summary_progress_track">
+
+                            <View
+                                android:id="@+id/vSummaryFill"
+                                android:layout_width="66dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_summary_progress_fill" />
+
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_summary_divider" />
+
+                    <FrameLayout
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:background="@drawable/bg_sum_icon_orange">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_time"
+                            app:tint="@color/morning" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Next dose"
+                            android:fontFamily="@font/inter"
+                            android:textColor="@color/muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvSummaryNextDose"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="12:01 PM"
+                            android:fontFamily="@font/inter"
+                            android:textColor="@color/primary_navy"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingBottom="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="26dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/spacing_section"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="@dimen/spacing_section"
+                        android:paddingBottom="5dp">
+
+                        <TextView
+                            android:id="@+id/tvWeekMonth"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="true"
+                            android:fontFamily="@font/inter"
+                            android:letterSpacing="0.1"
+                            android:maxLines="1"
+                            android:textAllCaps="true"
+                            android:textColor="@color/primary"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            tools:text="JUNE 2026" />
+
+                        <TextView
+                            android:id="@+id/btnToday"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_today_log_all"
+                            android:paddingStart="10dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="3dp"
+                            android:text="Today"
+                            android:fontFamily="@font/inter"
+                            android:textColor="@color/teal_dark"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+
+                    <com.medication.tracker.view.SwipeLinearLayout
+                        android:id="@+id/weekRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="62dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/spacing_section"
+                        android:paddingEnd="@dimen/spacing_section" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvToday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="2dp"
+                android:paddingBottom="20dp"
+                tools:itemCount="6"
+                tools:listitem="@layout/cell_today_medication" />
+
+            <LinearLayout
+                android:id="@+id/llEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:src="@drawable/ic_no_item" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:fontFamily="@font/cormorant_garamond"
+                    android:text="@string/today_empty_title"
+                    android:textColor="@color/serene_on_surface"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/inter"
+                    android:gravity="center"
+                    android:text="@string/today_empty_subtitle"
+                    android:textColor="@color/serene_on_surface_variant"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

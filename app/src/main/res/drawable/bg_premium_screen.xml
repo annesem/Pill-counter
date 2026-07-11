@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base ivory-mint color -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg" />
+        </shape>
+    </item>
+    <!-- Top-right mint glow -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="300dp"
+                android:centerX="0.94"
+                android:centerY="0.03"
+                android:startColor="#263DAA90"
+                android:endColor="#003DAA90" />
+        </shape>
+    </item>
+    <!-- Bottom-left subtle glow -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="250dp"
+                android:centerX="0.08"
+                android:centerY="0.92"
+                android:startColor="#143DAA90"
+                android:endColor="#003DAA90" />
+        </shape>
+    </item>
+</layer-list>

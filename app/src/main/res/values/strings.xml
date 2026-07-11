@@ -1,0 +1,180 @@
+<resources>
+    <string name="app_name">Medication Tracker</string>
+    <string name="str_add_medicine">Add Medicine</string>
+    <string name="str_medicine_name">Medicine Name</string>
+    <string name="str_dosage">Dosage</string>
+    <string name="str_color_or_photo">Color or Photo</string>
+    <string name="str_alert_sound">Alert Sound</string>
+    <string name="str_default">Default</string>
+    <string name="str_add_dosage">Add Dosage</string>
+    <string name="str_done">Done</string>
+    <string name="str_units">Units</string>
+    <string name="str_take_photo">Take Photo</string>
+    <string name="str_camera">Camera</string>
+    <string name="str_gallery">Gallery</string>
+    <string name="str_add_schedule">Add Schedule</string>
+    <string name="str_start_date">Start Date</string>
+    <string name="str_end_date">End Date</string>
+    <string name="str_frequency">Frequency</string>
+
+    <string name="str_specific_days">Specific Days</string>
+    <string name="str_everyday">Every Day</string>
+
+    <string name="str_specific_days_lable">Specific Days</string>
+    <string name="str_everyday_lable">Every Day</string>
+
+    <string name="frequency">Frequency</string>
+    <string name="frequency_msg">Specify frequency range. Default is \'Everyday\'. When if you ignore that then change frequency and select day of week.</string>
+    <string name="str_add_time">Add Time</string>
+    <string name="str_enter_medicine_name">Enter Medicine Name</string>
+    <string name="str_select_dosage">Select Dosage</string>
+    <string name="str_select_end_date">Select End Date</string>
+    <string name="str_select_time">Select Time</string>
+    <string name="str_medicine_config">Medicine Config</string>
+    <string name="str_schedule">Schedule</string>
+    <string name="str_active">Active</string>
+    <string name="str_suspend">Suspend</string>
+    <string name="str_paused">Paused</string>
+    <string name="str_completed">Completed</string>
+    <string name="str_delete">Delete</string>
+    <string name="str_toast_delete">Record Delete</string>
+    <string name="str_something_wrong">Someting wrong</string>
+    <string name="str_no_item">Welcome to Medication Tracker\nTap on (+) to add a medicine</string>
+    <string name="str_enter_dosage_value">Enter Dosage Value</string>
+    <string name="hint_monday">Monday</string>
+    <string name="hint_tuesday">Tuesday</string>
+    <string name="hint_wednesday">Wednesday</string>
+    <string name="hint_thursday">Thursday</string>
+    <string name="hint_friday">Friday</string>
+    <string name="hint_saturday">Saturday</string>
+    <string name="hint_sunday">Sunday</string>
+    <string name="home">Home</string>
+    <string name="exit_confirmation">Are you sure want to exit?</string>
+    <string name="exit">Exit</string>
+    <string name="delete">Delete</string>
+    <string name="add_medicine">Add Medicine</string>
+    <string name="update_medi">Update Medicine</string>
+    <string name="medicine_detail">Medicine Details</string>
+    <string name="are_you_sure_delete">Are you sure delete ?</string>
+    <string name="no">No</string>
+    <string name="yes">Yes</string>
+    <string name="dosage">Dosage</string>
+    <string name="at_least_one_item">At least one time is require</string>
+    <string name="please_enter_dosage_value">Please enter dosage value</string>
+    <string name="hello">Hello</string>
+    <string name="done">Done</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_medications">Medications</string>
+    <string name="tab_meds">Meds</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_goal">Goal</string>
+    <string name="tab_add_spacer"></string>
+    <string name="today_empty_title">No medications for today</string>
+    <string name="today_empty_subtitle">Your scheduled doses for today will appear here.</string>
+    <string name="today_log_all">Log all</string>
+    <string name="today_default_dose">1 dose</string>
+    <string name="today_taken_format">Took %1$s</string>
+    <string name="today_status_taken">✓ Taken</string>
+    <string name="today_status_log_now">Log now</string>
+    <string name="today_status_upcoming">Upcoming</string>
+    <string name="today_section_count_format">%1$d/%2$d taken</string>
+    <string name="today_no_meds_message">No medications scheduled</string>
+
+    <string name="str_goal_title">Set Your Goal</string>
+    <string name="str_goal_saved">Goal saved</string>
+    <string name="str_save_goal">Save Goal</string>
+    <string name="str_your_journey">YOUR JOURNEY</string>
+    <string name="str_complete">COMPLETE</string>
+    <string name="str_target_reach">TARGET REACH</string>
+    <string name="str_goal_subtitle">Define your daily adherence target to\nkeep your wellness routine on track.</string>
+    <string name="str_slider_minimum">Minimum</string>
+    <string name="str_slider_optimal">Optimal</string>
+    <string name="str_slider_maximum">Maximum</string>
+
+    <string name="str_progress_title">Health Progress</string>
+    <string name="str_progress_this_week">This Week</string>
+    <string name="str_progress_doses">%1$d of %2$d doses taken</string>
+    <string name="str_progress_goal_label">%1$d%%</string>
+    <string name="str_progress_goal_met">Goal Met ✓</string>
+    <string name="str_progress_below_goal">Below Goal</string>
+    <string name="str_progress_no_meds">No medications scheduled this week</string>
+    <string name="progress_motivation_message">Consistency matters more than perfection.</string>
+
+
+
+    <array name="colorName">
+        <item name="None">None</item>
+        <item name="Red">Red</item>
+        <item name="Blue">Blue</item>
+        <item name="Orange">Orange</item>
+        <item name="Green">Green</item>
+        <item name="Yellow">Yellow</item>
+        <item name="Black">Black</item>
+        <item name="Purple">Purple</item>
+        <item name="Gray">Gray</item>
+    </array>
+
+    <array name="soundName">
+        <item name="Default">Default Tone</item>
+        <item name="AnalogWatch">Analog Watch</item>
+        <item name="Bells">Bells</item>
+        <item name="Cartoon">Cartoon</item>
+        <item name="Clock">Clock</item>
+        <item name="Google">Google</item>
+        <item name="iPhone">iPhone</item>
+        <item name="Kids">Kids</item>
+        <item name="Telephone">Telephone</item>
+        <item name="VIP">VIP</item>
+    </array>
+
+    <string name="english">English</string> <!--en-->
+    <string name="hindi">हिंदी</string> <!--hi-->
+    <string name="french">français</string> <!--fr-->
+    <string name="arabic">عربي</string> <!--ar-->
+    <string name="german">Deutsch</string> <!--de-->
+    <string name="portuguese">português</string> <!--pt-->
+    <string name="russian">русский</string> <!--ru-->
+    <string name="vietnamese">Tiếng Việt</string> <!--vi-->
+    <string name="urdu">اردو</string> <!--ur-->
+    <string name="chinese">中国人 - Simplified</string> <!--zh-->
+    <string name="chinese_traditional">中国人 - Traditional</string> <!--zh-rTW-->
+    <string name="spanish">Española</string> <!--es-->
+    <string name="japanese">日本</string> <!--ja-->
+    <string name="indonesian">bahasa Indonesia</string> <!--in-->
+    <string name="italian">Italiana</string> <!--it-->
+    <string name="korean">한국인</string> <!--ko-->
+    <string name="turkish">Türk</string> <!--tr-->
+    <string name="javanese">Wong jawa</string> <!--jv-->
+    <string name="bengali">বাংলা</string> <!--bn-->
+    <string name="punjabi">ਪੰਜਾਬੀ</string> <!--pa-->
+    <string name="tamil">தமிழ்</string> <!--ta-->
+    <string name="telugu">తెలుగు</string> <!--te-->
+
+
+    <string name="choose_from_device">Choose sound from device</string>
+    <string name="alredy_added_this_time">Already added this time</string>
+    <string name="pills">PILLS</string>
+
+    <string name="cc">CC</string>
+    <string name="ml">ML</string>
+    <string name="gr">GR</string>
+    <string name="mg">MG</string>
+    <string name="frops">DROPS</string>
+    <string name="pieces">PIECES</string>
+    <string name="puffs">PUFFS</string>
+    <string name="units">UNITS</string>
+    <string name="tea_spoon">TEA SPOON</string>
+    <string name="table_spoon">TABLE SPOON</string>
+    <string name="patch">PATCH</string>
+    <string name="mcg">MCG</string>
+    <string name="iu">IU</string>
+    <string name="meq">MEQ</string>
+    <string name="carton">CARTON</string>
+    <string name="spray">SPRAY</string>
+    <string name="version_1_0">Version 1.4</string>
+    <string name="update_dosages">Update dosage</string>
+    <string name="time">Time</string>
+    <string name="active_suspend">Active/Suspend</string>
+
+
+</resources>

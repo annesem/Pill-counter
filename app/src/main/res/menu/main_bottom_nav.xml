@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_today"
+        android:icon="@drawable/round_home_black_24"
+        android:title="@string/tab_today" />
+    <item
+        android:id="@+id/nav_progress"
+        android:icon="@drawable/ic_progress"
+        android:title="@string/tab_progress" />
+    <item
+        android:id="@+id/nav_add_spacer"
+        android:icon="@drawable/ic_nav_add_spacer"
+        android:title="@string/tab_add_spacer" />
+    <item
+        android:id="@+id/nav_goal"
+        android:icon="@drawable/ic_goal"
+        android:title="@string/tab_goal" />
+    <item
+        android:id="@+id/nav_medications"
+        android:icon="@drawable/ic_medicine_name"
+        android:title="@string/tab_meds" />
+</menu>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="7dp"
+    android:paddingBottom="7dp"
+    android:clipToOutline="true"
+    android:outlineProvider="background">
+
+    <!-- Day abbreviation label (MON, TUE, …) -->
+    <TextView
+        android:id="@+id/tvDayLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2dp"
+        android:fontFamily="@font/inter"
+        android:textSize="9.5sp"
+        android:textStyle="normal"
+        android:textAllCaps="true"
+        android:letterSpacing="0.04" />
+
+    <!-- Day number — large, centred; background set by TodayFragment -->
+    <TextView
+        android:id="@+id/tvDayNumber"
+        android:layout_width="30dp"
+        android:layout_height="25dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Progress ring views are kept for code compatibility but not shown.
+         TodayFragment stores references and updates progress values; the
+         visibility=gone means the rings don't affect the day-cell layout. -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressDayRed"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:indeterminate="false"
+            android:progress="0"
+            android:max="100"
+            app:indicatorColor="@color/progress_missed"
+            app:trackColor="@color/serene_outline_variant"
+            app:trackThickness="2dp"
+            app:indicatorSize="1dp" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressDayGreen"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:indeterminate="false"
+            android:progress="0"
+            android:max="100"
+            app:indicatorColor="@color/progress_taken"
+            app:trackColor="@android:color/transparent"
+            app:trackThickness="2dp"
+            app:indicatorSize="1dp" />
+
+    </FrameLayout>
+
+</LinearLayout>

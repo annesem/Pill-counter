@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft layered mint glow that sits behind the progress ring (set as the ring
+     FrameLayout's background, so the CircularProgressIndicator draws on top).
+     Three very-low-opacity ovals build up a diffused halo + gentle depth without
+     any single layer reading as a hard edge or a bright/neon glow:
+       1. wide ambient wash  — soft light radiating toward the box edges
+       2. halo ring          — a translucent stroke that hugs just around the
+                               active stroke, giving the ring tonal depth
+       3. inner wash         — a faint center glow that softly supports "100%" -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="94dp"
+                android:startColor="#003DAA90"
+                android:endColor="#103DAA90" />
+        </shape>
+    </item>
+
+    <item
+        android:width="186dp"
+        android:height="186dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="22dp"
+                android:color="#163DAA90" />
+        </shape>
+    </item>
+
+    <item
+        android:width="118dp"
+        android:height="118dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="59dp"
+                android:startColor="#0D3DAA90"
+                android:endColor="#003DAA90" />
+        </shape>
+    </item>
+
+</layer-list>

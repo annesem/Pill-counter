@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorTheme"
+    android:orientation="vertical"
+    tools:context="com.medication.tracker.activity.AddColorOrPhotoActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <RelativeLayout
+            android:id="@+id/rltTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="5dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize">
+
+                <ImageView
+                    android:id="@+id/ivBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    android:padding="12dp"
+                    android:scaleType="center"
+                    android:src="@drawable/round_keyboard_backspace_white_24"
+                    app:tint="@color/colorWhite" />
+
+                <TextView
+                    android:id="@+id/tvColorOrPhoto"
+                    style="@style/ActivityTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/str_color_or_photo"
+                    android:textColor="@color/colorWhite" />
+
+                <LinearLayout
+                    android:id="@+id/tvDone"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginHorizontal="@dimen/twenty_dp"
+                    android:layout_marginVertical="@dimen/ten_dp"
+                    android:background="@drawable/bg_shape_round">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/ten_dp"
+                        android:src="@drawable/ic_new_done"
+                        ads:tint="@color/colorTheme" />
+                </LinearLayout>
+
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/rltTop"
+            android:background="@drawable/bg_half_top_shape"
+            android:orientation="vertical">
+
+
+            <RelativeLayout
+                android:id="@+id/rltTakePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/bg_take_photo"
+                android:padding="10dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivTakePhoto"
+                    android:layout_width="@dimen/dim_dosage"
+                    android:layout_height="@dimen/dim_dosage"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_photo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="8dp"
+                    android:layout_toEndOf="@+id/ivTakePhoto"
+                    android:gravity="center_vertical"
+                    android:text="@string/str_take_photo"
+                    android:textColor="@color/colorBlack" />
+
+                <ImageView
+                    android:id="@+id/ivPhotoIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="16dp"
+                    android:src="@drawable/round_done_black_24"
+                    android:visibility="gone" />
+
+
+            </RelativeLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:background="@color/colorWhite"
+                tools:listitem="@layout/cell_color_adapter" />
+
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

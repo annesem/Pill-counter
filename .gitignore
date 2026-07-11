@@ -1,0 +1,21 @@
+.gradle/
+.idea/
+app/build/
+build/
+local.properties
+captures/
+*.iml
+*.apk
+*.aab
+.DS_Store
+
+# Root-level debug screenshots and UI dumps captured during development/testing
+/*.png
+/ui_dump*.xml
+
+# Local design-work directories (not part of the app source tree)
+/android_design/
+/stitch_minimal_med_tracker/
+
+# AI agent configuration files
+/AGENTS.md

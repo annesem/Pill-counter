@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_premium_screen"
+    android:orientation="vertical">
+
+    <!-- Edge-to-edge like Today: the gradient flows behind the status bar, and
+         goalScroll gets a topMargin = status bar height at runtime (see
+         GoalActivity.applyHeaderInsets) so content starts just below it without
+         a separate fixed strip. The header below scrolls with content instead
+         of being pinned. -->
+    <ScrollView
+        android:id="@+id/goalScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/spacing_section"
+            android:paddingEnd="@dimen/spacing_section"
+            android:paddingBottom="@dimen/screen_padding_bottom_no_nav">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="start"
+                android:background="@drawable/bg_back_button"
+                android:elevation="2dp"
+                android:outlineAmbientShadowColor="@color/shadow_light"
+                android:outlineSpotShadowColor="@color/shadow_light"
+                android:padding="11dp"
+                android:src="@drawable/round_keyboard_backspace_white_24"
+                app:tint="@color/primary_navy" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="@string/str_goal_title"
+                android:fontFamily="@font/cormorant_garamond"
+                android:textColor="@color/navy"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/str_goal_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGoalPercent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:fontFamily="@font/cormorant_garamond"
+                android:textColor="@color/navy"
+                android:textSize="72sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_target_chip"
+                android:fontFamily="@font/inter"
+                android:letterSpacing="0.08"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="@string/str_target_reach"
+                android:textAllCaps="true"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_stitch_goal_slider"
+                android:elevation="@dimen/elevation_sm"
+                android:outlineAmbientShadowColor="@color/shadow_light"
+                android:outlineSpotShadowColor="@color/shadow_light"
+                android:stateListAnimator="@null"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/card_padding_h"
+                android:paddingTop="@dimen/card_padding"
+                android:paddingEnd="@dimen/card_padding_h"
+                android:paddingBottom="@dimen/card_padding">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Daily Adherence Goal"
+                    android:fontFamily="@font/inter"
+                    android:textColor="@color/navy"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:fontFamily="@font/inter"
+                    android:text="Choose the target that works for you."
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:layout_marginTop="12dp"
+                    android:id="@+id/sbGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:max="9"
+                    android:progressTint="@color/primary"
+                    android:splitTrack="false"
+                    android:thumbTint="@color/navy" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_info_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_btn_size"
+                        android:layout_height="@dimen/icon_btn_size"
+                        android:background="@drawable/bg_tile_teal"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_star"
+                        app:tint="@color/primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_base"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter"
+                            android:text="Excellent target for a daily routine"
+                            android:textColor="@color/primary_700"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/inter"
+                            android:text="This goal helps you stay consistent and get the best results."
+                            android:textColor="@color/muted"
+                            android:textSize="11.5sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSaveGoal"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_btn"
+                android:elevation="2dp"
+                android:outlineAmbientShadowColor="@color/shadow_light"
+                android:outlineSpotShadowColor="@color/shadow_medium"
+                android:stateListAnimator="@null"
+                android:text="@string/str_save_goal"
+                android:textColor="@color/colorWhite"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

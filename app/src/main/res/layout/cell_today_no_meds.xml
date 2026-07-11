@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/spacing_section"
+    android:layout_marginEnd="@dimen/spacing_section"
+    android:layout_marginBottom="7dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Local marker for the empty slot — a single dot only (an empty section behaves like a
+         one-item section: no connecting line), tinted to this section's own accent -->
+    <FrameLayout
+        android:layout_width="@dimen/timeline_col_width"
+        android:layout_height="match_parent">
+
+        <View
+            android:id="@+id/nodeEmptyTimeline"
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_timeline_node_outline" />
+
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_empty_section_card"
+        android:fontFamily="@font/inter"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingStart="14dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp"
+        android:text="@string/today_no_meds_message"
+        android:textColor="@color/muted"
+        android:textSize="13sp" />
+
+</LinearLayout>

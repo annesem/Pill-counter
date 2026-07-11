@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/spacing_section"
+    android:paddingEnd="@dimen/spacing_section"
+    android:paddingTop="10dp"
+    android:paddingBottom="4dp">
+
+    <!-- Section icon (morning/afternoon/evening colour set by adapter) — header starts cleanly here,
+         no timeline column or dot in front: the icon tile is the leading element of the row -->
+    <FrameLayout
+        android:id="@+id/ivSectionCircle"
+        android:layout_width="@dimen/icon_tile_sm"
+        android:layout_height="@dimen/icon_tile_sm"
+        android:background="@drawable/bg_stitch_icon_circle">
+
+        <ImageView
+            android:id="@+id/ivSectionIcon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center" />
+
+    </FrameLayout>
+
+    <!-- Section name + reminder time — fills remaining space -->
+    <LinearLayout
+        android:id="@+id/llSectionText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/cormorant_garamond"
+            android:includeFontPadding="false"
+            android:textAllCaps="false"
+            android:textColor="@color/navy"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:letterSpacing="0" />
+
+        <TextView
+            android:id="@+id/tvSectionSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/inter"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- Section progress pill — shows taken count; doubles as "log all" action -->
+    <TextView
+        android:id="@+id/tvLogAll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_status_pill_filled"
+        android:paddingStart="6dp"
+        android:paddingTop="1.5dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="1.5dp"
+        android:fontFamily="@font/inter"
+        android:textSize="8sp"
+        android:textStyle="normal"
+        android:alpha="0.8"
+        tools:text="1/1 taken" />
+
+</LinearLayout>

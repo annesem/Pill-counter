@@ -1,0 +1,168 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_600</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowBackground">@drawable/bg_premium_screen</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+
+    <style name="AppThemeSplash" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_600</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowBackground">@drawable/bg_premium_screen</item>
+    </style>
+
+    <style name="ActivityTitle">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:layout_centerInParent">true</item>
+    </style>
+
+    <style name="NumberPickerText">
+        <item name="android:textSize">12dp</item>
+    </style>
+
+    <style name="DrawerText" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/sp16</item>
+    </style>
+
+    <style name="RoundedFabShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/fab_radius</item>
+    </style>
+
+    <style name="BottomNavLabel">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="BottomNavLabel.Active" parent="BottomNavLabel">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text" />
+    <style name="Widget" />
+    <style name="Text.HeadingXL">
+        <item name="android:fontFamily">@font/cormorant_garamond</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Text.HeadingSection">
+        <item name="android:fontFamily">@font/cormorant_garamond</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.NavTitle">
+        <item name="android:fontFamily">@font/cormorant_garamond</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <style name="Text.BigNum">
+        <item name="android:fontFamily">@font/cormorant_garamond</item>
+        <item name="android:textSize">72sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <style name="Text.JourneyTitle">
+        <item name="android:fontFamily">@font/cormorant_garamond</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+
+    <style name="Text.Subtitle">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="Text.Eyebrow">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/faint</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Text.MonthLabel">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Text.MedName">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Detail">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="Widget.BtnPrimary">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/btn_primary_height</item>
+        <item name="android:background">@drawable/bg_btn</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.WeekDay">
+        <item name="android:background">@drawable/bg_stitch_day_cell</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Widget.WeekDay.Selected">
+        <item name="android:background">@drawable/bg_stitch_day_selected</item>
+    </style>
+
+</resources>

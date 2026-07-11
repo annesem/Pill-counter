@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy tokens -->
+    <dimen name="dim_dosage">30dp</dimen>
+    <dimen name="ten_dp">10dp</dimen>
+    <dimen name="five_dp">5dp</dimen>
+    <dimen name="twenty_dp">20dp</dimen>
+    <dimen name="sp16">16sp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- Design System Tokens                                   -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <!-- Screen padding -->
+    <dimen name="screen_padding_h">18dp</dimen>
+    <dimen name="screen_padding_top">56dp</dimen>
+    <dimen name="screen_padding_bottom">116dp</dimen>
+    <dimen name="screen_padding_bottom_no_nav">36dp</dimen>
+
+    <!-- Card radii -->
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_tile">14dp</dimen>
+    <dimen name="radius_tile_lg">18dp</dimen>
+    <dimen name="radius_btn">16dp</dimen>
+    <dimen name="radius_btn_primary">18dp</dimen>
+    <dimen name="radius_chip">99dp</dimen>
+    <dimen name="radius_nav">24dp</dimen>
+    <dimen name="radius_icon_btn">14dp</dimen>
+
+    <!-- Icon tile sizes -->
+    <dimen name="icon_tile_sm">38dp</dimen>
+    <dimen name="icon_tile_md">48dp</dimen>
+    <dimen name="icon_tile_lg">68dp</dimen>
+    <dimen name="icon_tile_hero">64dp</dimen>
+
+    <!-- Icon button -->
+    <dimen name="icon_btn_size">36dp</dimen>
+
+    <!-- Dose card icon -->
+    <dimen name="dose_icon_size">42dp</dimen>
+
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">6dp</dimen>
+    <dimen name="spacing_md">10dp</dimen>
+    <dimen name="spacing_base">12dp</dimen>
+    <dimen name="spacing_lg">14dp</dimen>
+    <dimen name="spacing_xl">16dp</dimen>
+    <dimen name="spacing_xxl">22dp</dimen>
+    <dimen name="spacing_section">16dp</dimen>
+
+    <!-- Card internal padding -->
+    <dimen name="card_padding_h">14dp</dimen>
+    <dimen name="card_padding_v">12dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+
+    <!-- Bottom nav -->
+    <dimen name="nav_height">56dp</dimen>
+    <dimen name="nav_margin_h">14dp</dimen>
+    <dimen name="nav_margin_bottom">16dp</dimen>
+    <dimen name="fab_size">48dp</dimen>
+    <dimen name="fab_radius">16dp</dimen>
+    <dimen name="fab_lift">34dp</dimen>
+
+    <!-- Primary button -->
+    <dimen name="btn_primary_height">54dp</dimen>
+
+    <!-- Chip -->
+    <dimen name="chip_height">28dp</dimen>
+    <dimen name="chip_padding_h">11dp</dimen>
+
+    <!-- Timeline -->
+    <dimen name="timeline_dot">10dp</dimen>
+    <dimen name="timeline_line_width">1dp</dimen>
+    <dimen name="timeline_col_width">14dp</dimen>
+
+    <!-- Progress ring -->
+    <dimen name="ring_size">188dp</dimen>
+    <dimen name="ring_stroke">13dp</dimen>
+
+    <!-- Week day cell -->
+    <dimen name="week_gap">6dp</dimen>
+    <dimen name="week_cell_radius">20dp</dimen>
+
+    <!-- Medcard gap -->
+    <dimen name="medcard_gap">10dp</dimen>
+
+    <!-- Summary strip -->
+    <dimen name="sum_icon_size">32dp</dimen>
+    <dimen name="progress_bar_height">6dp</dimen>
+
+    <!-- Today header -->
+    <dimen name="today_header_top_gap">12dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_sm">2dp</dimen>
+    <dimen name="elevation_md">8dp</dimen>
+    <dimen name="elevation_lg">12dp</dimen>
+    <dimen name="elevation_fab">8dp</dimen>
+</resources>

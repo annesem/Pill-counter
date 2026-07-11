@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_premium_screen"
+    android:orientation="vertical"
+    tools:context="com.medication.tracker.activity.AddPillActivity">
+
+    <!-- Edge-to-edge: topMargin = status bar height applied at runtime in AddPillActivity.
+         Header scrolls with content (GoalActivity pattern). -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/addPillScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/screen_padding_bottom_no_nav"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ── Flat header (scrolls with content) ───────────────────────── -->
+            <RelativeLayout
+                android:id="@+id/rltTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="?actionBarSize">
+
+                    <ImageView
+                        android:id="@+id/ivBack"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/bg_back_button"
+                        android:padding="12dp"
+                        android:src="@drawable/round_keyboard_backspace_white_24"
+                        android:elevation="4dp"
+                        app:tint="@color/primary_navy" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvMyMedicine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:text="@string/str_add_medicine"
+                        android:fontFamily="serif"
+                        android:textColor="@color/navy"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/btnAddUpdate"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="16dp"
+                        android:background="@drawable/bg_back_button"
+                        android:elevation="4dp"
+                        android:gravity="center">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivDone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_new_done"
+                            app:tint="@color/primary" />
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+            <!-- ── Write / Edit mode ─────────────────────────────────────────── -->
+            <LinearLayout
+                android:id="@+id/svWriteMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="visible">
+
+                <!-- Set reminders card — shadow_light tokens replace default black shadow -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:elevation="2dp"
+                    android:outlineAmbientShadowColor="@color/shadow_light"
+                    android:outlineSpotShadowColor="@color/shadow_light"
+                    android:stateListAnimator="@null"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_icon_tile_mint"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_alert_sound"
+                        app:tint="@color/accent_green" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Set reminders to stay consistent"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="We'll remind you at the right time."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginBottom="8dp"
+                    android:letterSpacing="0.16"
+                    android:text="DETAILS"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- Medicine name — shadow_light tokens replace default black shadow -->
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etMedicineName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:drawablePadding="10dp"
+                    android:elevation="2dp"
+                    android:outlineAmbientShadowColor="@color/shadow_light"
+                    android:outlineSpotShadowColor="@color/shadow_light"
+                    android:stateListAnimator="@null"
+                    android:focusableInTouchMode="true"
+                    android:gravity="center_vertical"
+                    android:hint="@string/str_medicine_name"
+                    android:maxLength="50"
+                    android:minHeight="74dp"
+                    android:padding="14dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="15sp"
+                    app:drawableStartCompat="@drawable/ic_medicine_name"
+                    app:drawableTint="@color/accent_green" />
+
+                <!-- Dosage -->
+                <RelativeLayout
+                    android:id="@+id/rltDosage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:padding="16dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvDosage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@+id/tvDosageValue"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/str_dosage"
+                        android:textColor="@color/serene_on_surface"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_dosage"
+                        app:drawableTint="@color/teal_dark" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvDosageValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@+id/ivRightIndicatorDosage"
+                        android:gravity="center_vertical"
+                        android:padding="4dp"
+                        android:textColor="@color/serene_on_surface_variant"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/ivRightIndicatorDosage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/round_keyboard_arrow_right_black_24"
+                        app:tint="@color/serene_on_surface_variant" />
+
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
+                    android:letterSpacing="0.16"
+                    android:text="SCHEDULE"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- Start date -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:padding="16dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/str_start_date"
+                        android:textColor="@color/serene_on_surface"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_calender"
+                        app:drawableTint="@color/teal_dark" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvStartDateValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="—"
+                        android:textColor="@color/serene_on_surface_variant"
+                        android:textSize="14sp" />
+
+                </RelativeLayout>
+
+                <!-- End date -->
+                <RelativeLayout
+                    android:id="@+id/rltEndValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:padding="16dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/str_end_date"
+                        android:textColor="@color/serene_on_surface"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_calender"
+                        app:drawableTint="@color/teal_dark" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvEndDateValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="—"
+                        android:textColor="@color/serene_on_surface_variant"
+                        android:textSize="14sp" />
+
+                </RelativeLayout>
+
+                <!-- Frequency -->
+                <RelativeLayout
+                    android:id="@+id/rltFrequency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:padding="16dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/str_frequency"
+                        android:textColor="@color/serene_on_surface"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_frequency"
+                        app:drawableTint="@color/teal_dark" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvFrequencyType"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="@string/str_everyday"
+                        android:textColor="@color/serene_on_surface_variant"
+                        android:textSize="14sp" />
+
+                </RelativeLayout>
+
+                <!-- Specific days (shown when frequency = specific days) -->
+                <LinearLayout
+                    android:id="@+id/llDaysType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_stitch_card"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Add time + time entries — single card, clipped so list items
+                     cannot overflow the rounded corners -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card"
+                    android:clipToOutline="true"
+                    android:orientation="vertical"
+                    android:outlineProvider="background">
+
+                    <!-- Tappable header row — id kept so activity click listener works -->
+                    <LinearLayout
+                        android:id="@+id/tvAddTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_add_time"
+                            android:textColor="@color/teal_dark"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:drawableStartCompat="@drawable/ic_time"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/imgAddTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_add_24"
+                            app:tint="@color/teal_dark" />
+
+                    </LinearLayout>
+
+                    <!-- Time entries list — no separate background; card clips the rows -->
+                    <ListView
+                        android:id="@+id/lvTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="8dp"
+                        android:scrollbars="none"
+                        tools:listitem="@layout/cell_time_adapter" />
+
+                </LinearLayout>
+
+                <!-- Active / Suspend -->
+                <RelativeLayout
+                    android:id="@+id/rltSuspendActive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_stitch_card">
+
+                    <RelativeLayout
+                        android:id="@+id/rltActive"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/ivLeftIndicatorActive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/ic_user_active"
+                            app:tint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvActive"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_toEndOf="@+id/ivLeftIndicatorActive"
+                            android:gravity="center_vertical"
+                            android:paddingStart="10dp"
+                            android:text="@string/str_active"
+                            android:textColor="@color/colorGreen"
+                            android:textSize="15sp" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivCheckUnCheckActive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:padding="4dp"
+                            android:src="@drawable/round_done_black_24"
+                            app:tint="@color/teal_dark" />
+
+                    </RelativeLayout>
+
+                    <!-- Divider between Active and Suspend rows -->
+                    <RelativeLayout
+                        android:id="@+id/rltLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_below="@+id/rltActive"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="@color/serene_outline_variant" />
+
+                    <RelativeLayout
+                        android:id="@+id/rltSuspend"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/rltLine"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/ivLeftSuspend"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/ic_suspend"
+                            app:tint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvSuspend"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_toEndOf="@+id/ivLeftSuspend"
+                            android:gravity="center_vertical"
+                            android:paddingStart="10dp"
+                            android:text="@string/str_suspend"
+                            android:textColor="@color/colorRed"
+                            android:textSize="15sp" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivCheckUnCheckSuspend"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:padding="4dp"
+                            android:src="@drawable/round_done_black_24"
+                            android:visibility="gone"
+                            app:tint="@color/teal_dark" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <!-- Delete button -->
+                <Button
+                    android:id="@+id/btnDelete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_btn"
+                    android:text="@string/delete"
+                    android:textColor="@color/colorWhite" />
+
+            </LinearLayout>
+
+            <!-- ── Read / View mode ───────────────────────────────────────────── -->
+            <LinearLayout
+                android:id="@+id/svReadMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/llReadMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Medicine name -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_medicine_name"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_medicine_name"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadMedicineName"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:text="@string/str_medicine_name"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- Dosage -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_dosage"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_dosage"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadDosageValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:maxLines="2"
+                            android:text="@string/str_dosage"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- Start date -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_start_date"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_calender"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadStartDate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:maxLines="2"
+                            android:text="@string/str_start_date"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- End date -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_end_date"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_calender"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadEndDate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:maxLines="2"
+                            android:text="@string/str_end_date"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- Frequency -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/str_frequency"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_frequency"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadFrequency"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:maxLines="2"
+                            android:text="@string/str_frequency"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- Times -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/time"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_time"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <ListView
+                            android:id="@+id/lvReadTime"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:scrollbars="none" />
+
+                    </LinearLayout>
+
+                    <!-- Active / Suspend status -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_stitch_card"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/active_suspend"
+                            android:textColor="@color/serene_on_surface"
+                            android:textSize="15sp"
+                            app:drawableStartCompat="@drawable/ic_suspend"
+                            app:drawableTint="@color/teal_dark" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvReadActiveSuspend"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical|end"
+                            android:maxLines="2"
+                            android:text="@string/str_active"
+                            android:textColor="@color/serene_on_surface_variant"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

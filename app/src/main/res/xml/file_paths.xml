@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+   <!-- <files-path name="images" path="." />
+    <external-path path="." name="external_files/dora"/>-->
+
+
+    <external-path
+        name="external_files"
+        path="." />
+    <root-path
+        path="/"
+        name="root_files" />
+    <catch-patch
+        name="catch_files"
+        path="/" />
+    <external-cache-path
+        name="external_cache_files"
+        path="." />
+
+
+</paths>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rltCellPillMain"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_stitch_card"
+    android:elevation="@dimen/elevation_sm"
+    android:outlineAmbientShadowColor="@color/shadow_light"
+    android:outlineSpotShadowColor="@color/shadow_light"
+    android:stateListAnimator="@null"
+    android:minHeight="64dp"
+    android:paddingStart="@dimen/card_padding_v"
+    android:paddingEnd="@dimen/card_padding_v"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rltCircle"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_tile_teal"
+            android:layout_centerVertical="true">
+
+            <ImageView
+                android:id="@+id/civDosagePhotoColor"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_centerInParent="true"
+                android:scaleType="fitCenter"
+                app:tint="@color/primary" />
+
+            <View
+                android:id="@+id/civDosagePhotoColorSuspend"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:background="@drawable/bg_dot_paused"
+                android:visibility="gone"/>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/llPillNameDosage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/spacing_base"
+            android:layout_toStartOf="@+id/ivCellIndicator"
+            android:layout_toEndOf="@+id/rltCircle"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvCellMedicineName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:fontFamily="@font/inter"
+                android:text="@string/str_medicine_name"
+                android:textColor="@color/ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCellDosage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:singleLine="true"
+                android:fontFamily="@font/inter"
+                android:text="@string/str_dosage"
+                android:textColor="@color/muted"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivCellIndicator"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_chevron_right" />
+
+    </RelativeLayout>
+
+</LinearLayout>
